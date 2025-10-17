@@ -1,0 +1,25 @@
+// This is a basic Flutter widget test.
+//
+// To perform an interaction with a widget in your test, use the WidgetTester
+// utility in the flutter_test package. For example, you can send tap and scroll
+// gestures. You can also use WidgetTester to find child widgets in the widget
+// tree, read text, and verify that the values of widget properties are correct.
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:remote_clone/main.dart';
+
+void main() {
+  testWidgets('HomePage displays device list', (WidgetTester tester) async {
+    // Build our app and trigger a frame.
+    await tester.pumpWidget(const MyApp());
+
+    // Verify that the HomePage is displayed with the correct title.
+    expect(find.text('Select Device to Clone'), findsOneWidget);
+
+    // Verify that device cards are displayed.
+    expect(find.text('TV'), findsOneWidget);
+    expect(find.text('AC'), findsOneWidget);
+    expect(find.text('Fan'), findsOneWidget);
+  });
+}
